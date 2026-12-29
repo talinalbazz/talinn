@@ -5,8 +5,8 @@ import './intro.css'
 const scenes = [
   { mood: 'calm', en: ['Scene 1 · Makkah', 'Talin Albaz, a data science and AI student from Makkah, eager to learn everything new.'], ar: ['المشهد الأول · مكة', 'تالين الباز، طالبة علوم بيانات وذكاء اصطناعي من مكة، وعندها شغف تتعلم كل جديد.'] },
   { mood: 'curious', en: ['Scene 2 · The clue', 'Before any chart, she asks: what is the story here?'], ar: ['المشهد الثاني · الخيط', 'قبل أي رسم بياني تسأل: وش القصة هنا؟'] },
-  { mood: 'happy', imgs: [1, 2, 4].map(n => `/img/data-${n}.png`), en: ['Scene 3 · Data', 'Raw numbers walked in. Stories walked out.'], ar: ['المشهد الثالث · البيانات', 'دخلت أرقام خام، وطلعت قصص.'] },
-  { mood: 'happy', imgs: [3, 4, 5].map(n => `/img/app-${n}.png`), en: ['Scene 4 · The app', 'She loves films, so she built a cinema.'], ar: ['المشهد الرابع · التطبيق', 'تحب الأفلام، فبنت سينما.'] },
+  { mood: 'happy', imgs: [1, 2, 4].map(n => `/img/data-${n}.jpg`), en: ['Scene 3 · Data', 'Raw numbers walked in. Stories walked out.'], ar: ['المشهد الثالث · البيانات', 'دخلت أرقام خام، وطلعت قصص.'] },
+  { mood: 'happy', imgs: [3, 4, 5].map(n => `/img/app-${n}.jpg`), en: ['Scene 4 · The app', 'She loves films, so she built a cinema.'], ar: ['المشهد الرابع · التطبيق', 'تحب الأفلام، فبنت سينما.'] },
   { mood: 'curious', chips: { en: ['Filter', 'Compare', 'Weigh', 'Top 5'], ar: ['تصفية', 'مقارنة', 'أوزان', 'أفضل ٥'] }, en: ['Scene 5 · The transfer', 'Which player should the club sign?'], ar: ['المشهد الخامس · الصفقة', 'أي لاعب يتعاقد معه النادي؟'] },
   { mood: 'curious', en: ['Next season · Nutq', 'A site for speaking with confidence. Coming soon.'], ar: ['الموسم القادم · نُطق', 'موقع للتحدث بثقة. قريبًا.'] }
 ]

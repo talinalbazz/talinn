@@ -136,3 +136,47 @@ nav .logo { text-align: center; }
   input, textarea { font-size: 16px; }
 }
 @media (max-width: 700px) { nav .links .pill { min-height: 32px; padding: 2px 10px; font-size: inherit; } }
+@media (max-width: 700px) { nav { backdrop-filter: none; background: #12172Bf5; } :root[data-theme="light"] nav { background: #FFF5F8f5; } .reel div { animation-duration: 40s; } }
+/* السيرة والجوائز وما بعد النهاية بطابع سينمائي */
+.cv aside.poster, :root[data-theme='light'] .cv aside.poster { background: radial-gradient(circle at 50% 20%, #5b3a6e, #14172b 75%); color: #F7F3EA; border: 3px solid #F0CB78; outline: 8px solid #14172b; box-shadow: 0 0 40px #F0CB7855; margin: 8px; }
+.poster small { color: #F0CB78; letter-spacing: 3px; } .poster .stars { color: #F0CB78; letter-spacing: 6px; margin: 4px; }
+.poster dl { border-top: 1px solid #F0CB7870; font-size: 13px; } .poster dt { color: #F9C6D6; margin-top: 8px; } .poster dd { margin: 0; }
+.tickets { list-style: none; padding: 0; }
+.tickets li { display: flex; margin: 12px 0; border-radius: 14px; overflow: hidden; background: #F7E3B5; color: #12172B; box-shadow: 0 8px 20px #0005; transition: transform .25s; }
+.tickets li:hover { transform: translateY(-4px) rotate(-1deg); }
+.tickets i { flex: none; width: 70px; display: grid; place-content: center; text-align: center; font-style: normal; font-size: 12px; background: #F9C6D6; border-inline-end: 3px dashed #12172B; }
+.tickets i b { font-size: 26px; } .tickets li > div { padding: 10px 14px; } .tickets li > div * { display: block; } .tickets span { font-size: 13px; }
+.hall { color: #F0CB78; text-shadow: 0 0 18px #F0CB78; }
+.card.film { background: #05070f; color: #F7F3EA; border: 0; border-block: 12px dotted #F0CB78; animation: rise .6s both; }
+.passes .card { border: 2px dashed var(--gold); border-radius: 14px; position: relative; }
+.passes .card::before { content: 'ADMIT ONE'; display: block; font-size: 11px; letter-spacing: 4px; color: var(--gold); }
+.credits { height: 210px; overflow: hidden; margin: 24px 0; background: #05070f; color: #F7F3EA; border-block: 14px dotted #F0CB78; border-radius: 12px; mask-image: linear-gradient(transparent, #000 25% 75%, transparent); }
+.credits > div { animation: credits 14s linear infinite; }
+.credits dl { margin: 0; } .credits dl > div { padding: 8px; } .credits dt { color: #F0CB78; font-size: 12px; letter-spacing: 2px; } .credits dd { margin: 0; font: 600 20px Fraunces, 'El Messiri', serif; }
+.fin { font: 600 clamp(1.3rem, 6vw, 2.2rem) Fraunces, 'El Messiri', serif; color: var(--gold); }
+@keyframes credits { to { transform: translateY(-50%); } }
+/* المشاريع كبوسترات أفلام */
+.movies { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.movie { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.cover { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px; border-radius: 16px; border: 3px solid #F0CB78; outline: 6px solid #05070f; background: radial-gradient(circle at 50% 25%, #5b3a6e, #0d1022 75%); color: #F7F3EA; transition: translate .3s, box-shadow .3s; }
+button.cover:hover, button.cover:focus-visible { translate: 0 -8px; box-shadow: 0 0 40px #F0CB7888; }
+.cover .tag { align-self: center; }
+.art { height: 150px; width: 100%; display: grid; place-items: center; margin: 8px 0; }
+.art img { max-width: 100%; max-height: 150px; border-radius: 8px; }
+.art.data img { rotate: -5deg; box-shadow: 10px -8px 0 -2px #A9C3D6, 20px -16px 0 -4px #C9A0A0; max-width: 82%; }
+.art.big { font-size: 80px; }
+.cover small { color: #F0CB78; } .cover p { margin: 4px 0; font-size: .9rem; } .cover b { margin-top: auto; color: #F9C6D6; }
+.theatre { padding-bottom: 60px; overscroll-behavior: contain; }
+.theatre > :not(.close) { max-width: 1000px; margin-inline: auto; }
+.theatre .gold { margin-top: 16px; }
+.band { font-size: .72rem !important; padding: 2px 0; }
+.wall, :root[data-theme='light'] .wall { --ivory: #F7F3EA; --gold: #F0CB78; --pink: #F9C6D6; background: #0B0E1C; color: #F7F3EA; }
+:root[data-theme='light'] .wall .card:not(.film), :root[data-theme='light'] .wall .feature { background: #1b2038; border-color: #ffffff28; box-shadow: none; }
+.theatre .close { display: block; margin: 0 auto 14px; }
+.enter { margin-top: auto; min-height: 44px; padding: 6px 22px; border: 0; border-radius: 30px; background: linear-gradient(110deg, var(--gold), #FFE9B8, var(--pink)); color: #12172B; font-weight: 700; }
+.cover { cursor: default; } .cover .pill { --ivory: #F7F3EA; color: #F7F3EA; margin-top: 8px; font-size: .85rem; min-height: 38px; padding: 4px 18px; }
+div.cover:hover { translate: 0 -6px; box-shadow: 0 0 40px #F0CB7866; }
+/* ترتيب مشهد ما بعد النهاية */
+#contact .credits { max-width: 600px; margin: 0 auto 28px; height: 180px; }
+#contact .passes { gap: 12px; } #contact .passes .card { padding: 12px; } #contact .passes h3, #contact .passes p { margin: 4px 0; }
+@media (max-width: 700px) { #contact .passes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } #contact .passes .card { padding: 8px 4px; } #contact .passes .card::before, #contact .passes p { display: none; } #contact .passes h3 { font-size: .8rem; } #contact .passes em { font-size: 24px; } }
