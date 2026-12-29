@@ -9,6 +9,7 @@ const flat = e => { e.currentTarget.style.transform = '' }
 
 export default function Sections({ x, i, t, go, replay }) {
   const [big, setBig] = useState(null)
+  const [all, setAll] = useState(false)
   const [name, setName] = useState('')
   const [msg, setMsg] = useState('')
   const [copied, setCopied] = useState(false)
@@ -36,7 +37,7 @@ export default function Sections({ x, i, t, go, replay }) {
         <h1 className="shine">Talin Albaz</h1>
         <p className="lead">{x('تالين الباز · أحوّل البيانات إلى قصص، والأفكار إلى تجارب.', 'I turn data into stories and ideas into experiences.')}</p>
         <div className="row"><button className="gold" onClick={() => go('projects')}>{t.view}</button><button className="pill" onClick={replay}>{x('▶ شاهد الفيلم', '▶ Watch the film')}</button></div>
-        <div className="reel" dir="ltr" aria-hidden="true"><div>{[1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6].map((n, k) => <img key={k} src={`/img/data-${n}.png`} alt="" />)}</div></div>
+        <div className="reel" dir="ltr" aria-hidden="true"><div>{[1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6].map((n, k) => <img key={k} src={`/img/thumb-${n}.jpg`} width="170" height="110" loading="eager" alt="" />)}</div></div>
         <div className="stats">{[['8', x('لوحات تحليل', 'Dashboards')], ['11', x('شهادات', 'Certificates')], ['2', x('مشاريع برمجية', 'Software projects')], ['∞', x('فضول', 'Curiosity')]].map(([a, b]) => <div key={b} className="card rv"><b>{a}</b>{b}</div>)}</div>
       </section>
 
@@ -46,7 +47,7 @@ export default function Sections({ x, i, t, go, replay }) {
           <div className="story">{profile.about[i ? 'en' : 'ar'].map(p => <p key={p}>{p}</p>)}</div>
           <aside className="card"><img className="me" src="/img/me.png" alt={profile.name[i ? 'en' : 'ar']} /><small>{x('حاليًا', 'Currently')}</small><h3>{x('طالبة ذكاء اصطناعي وعلوم بيانات', 'AI and data science student')}</h3><p>{x('أتعلم وأجرّب وأطوّر نفسي', 'Learning, experimenting and growing')}</p><span className="tag">{x('قيد الدراسة', 'In progress')}</span></aside>
         </div>
-        <div className="grid">{[['❓', x('أسأل', 'Ask'), x('أبدأ بالسؤال الصحيح قبل أي رسم بياني.', 'The right question comes before any chart.')], ['🔎', x('أحلّل', 'Analyse'), x('أنظّف البيانات وأفهم سياقها وأبحث عن الأنماط.', 'Clean the data, learn its context, find patterns.')], ['✨', x('أحكي', 'Tell'), x('أعرض النتيجة بلوحة تساعد على القرار.', 'Show the result in a dashboard that helps decide.')]].map(([e, h, p]) => <div key={h} className="card rv"><em>{e}</em><h3>{h}</h3><p>{p}</p></div>)}</div>
+        <div className="grid frames">{[['❓', x('أسأل', 'Ask'), x('أبدأ بالسؤال الصحيح قبل أي رسم بياني.', 'The right question comes before any chart.')], ['🔎', x('أحلّل', 'Analyse'), x('أنظّف البيانات وأفهم سياقها وأبحث عن الأنماط.', 'Clean the data, learn its context, find patterns.')], ['✨', x('أحكي', 'Tell'), x('أعرض النتيجة بلوحة تساعد على القرار.', 'Show the result in a dashboard that helps decide.')]].map(([e, h, p], k) => <div key={h} className="frame rv" style={{ transitionDelay: k * .2 + 's' }}><div><small>{x('لقطة', 'Take')} {k + 1} · {x('أكشن!', 'Action!')}</small><em>{e}</em><h3>{h}</h3><p>{p}</p></div></div>)}</div>
       </section>
 
       <section id="projects">
@@ -80,14 +81,18 @@ export default function Sections({ x, i, t, go, replay }) {
 
       <section id="skills">
         <Title n="03">{t.skills}</Title>
-        <div className="grid">{skillGroups.map(([h, list]) => <div key={h[1]} className="card rv"><h3>{h[i]}</h3><div className="row">{list.map(s => <span key={s} className="chip">{s}</span>)}</div></div>)}</div>
+        <div className="band" dir="ltr" aria-hidden="true"><div>{[0, 1].map(k => <span key={k}>★ Power BI ★ Python ★ SQL ★ Excel ★ Flutter ★ Data Science ★ Generative AI ★ pandas </span>)}</div></div>
+        <div className="grid">{skillGroups.map(([h, list], k) => <div key={h[1]} className="clap rv"><div className="stick" /><div className="slate"><small dir="ltr">SCENE {k + 1} · TAKE 1</small><h3>{h[i]}</h3><ul>{list.map((s, n) => <li key={s} style={{ transitionDelay: .5 + n * .25 + 's' }}><span>★</span>{s}</li>)}</ul></div></div>)}</div>
       </section>
 
       <section id="cv">
         <Title n="04">{t.cv}</Title>
         <div className="cv rv">
           <aside><img className="me" src="/img/me-laptop.png" alt="" /><h3>{profile.name[i ? 'en' : 'ar']}</h3><p>{x('طالبة ذكاء اصطناعي وعلوم بيانات', 'AI and data science student')}</p><p>{x('مكة المكرمة، السعودية', 'Makkah, Saudi Arabia')}</p><p dir="ltr">{profile.email}</p></aside>
-          <div><h3>{t.certs}</h3><ul className="timeline">{certs.map(([n, by, d]) => <li key={n}><b dir="ltr">{n}</b><span>{by} · {d}</span></li>)}</ul>
+          <div><h3>{t.certs}</h3>
+            <div className="row">{['Hash Plus', 'DataCamp', 'IBM SkillsBuild'].map(by => <span key={by} className="chip">{by} · {certs.filter(c => c[1] === by).length}</span>)}</div>
+            <ul className="timeline">{[certs[3], certs[0], certs[7]].map(([n, by]) => <li key={n}><b dir="ltr">{n}</b><span>{by}</span></li>)}</ul>
+            <div className="row"><button className="gold" onClick={() => setAll(true)}>{x('🏆 عرض كل الشهادات', '🏆 See all certificates')} ({certs.length})</button></div>
             <div className="row"><a className="pill" href={profile.hashplus} target="_blank" rel="noreferrer">{x('ملفي في هاش بلس', 'My Hash Plus profile')}</a><button className="pill no-print" onClick={() => window.print()}>{t.print}</button></div></div>
         </div>
       </section>
@@ -107,6 +112,11 @@ export default function Sections({ x, i, t, go, replay }) {
         </div>
         <button className="pill" onClick={replay}>{x('🎟️ ارجع لتذكرة الفيلم', '🎟️ Back to your ticket')}</button>
       </section>
+      {all && <div className="wall" role="dialog" aria-label={t.certs}>
+        <button className="pill close" onClick={() => setAll(false)}>✕ {x('إغلاق', 'Close')}</button>
+        <h2>{t.certs}</h2>
+        <div className="grid">{certs.map(([n, by, d], k) => <div key={n} className="card"><Img src={`/img/cert-${k + 1}.jpg`} alt={n} /><h4 dir="ltr">{n}</h4><small>{by} · {d}</small></div>)}</div>
+      </div>}
       {big && <button className="light" onClick={() => setBig(null)} aria-label={x('إغلاق', 'Close')}><img src={big} alt="" /></button>}
     </main>
   )

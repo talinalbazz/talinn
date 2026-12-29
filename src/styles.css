@@ -1,8 +1,8 @@
 :root { --night: #12172B; --ivory: #F7F3EA; --gold: #F0CB78; --pink: #F9C6D6; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; color: var(--ivory); background: linear-gradient(160deg, #12172B, #2B2350 45%, #4A2548 75%, #12172B); font: 16px/1.8 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; }
-h1, h2, h3, h4 { font-family: Fraunces, 'IBM Plex Sans Arabic', serif; line-height: 1.3; margin: 8px 0; }
+body { margin: 0; color: var(--ivory); background: linear-gradient(160deg, #12172B, #2B2350 45%, #4A2548 75%, #12172B); font: 16px/1.8 'IBM Plex Sans', 'Tajawal', sans-serif; }
+h1, h2, h3, h4 { font-family: Fraunces, 'El Messiri', serif; line-height: 1.3; margin: 8px 0; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--pink); }
@@ -11,7 +11,7 @@ a { color: var(--pink); }
 nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 10px; background: #12172Bcc; backdrop-filter: blur(12px); }
 nav button { background: none; border: 0; min-height: 40px; padding: 4px 10px; }
 nav .on { color: var(--gold); }
-nav .logo { font: 600 20px Fraunces, serif; margin-inline-end: 12px; }
+nav .logo { font: 600 20px Fraunces, 'El Messiri', serif; margin-inline-end: 12px; }
 .pill, .gold, nav .pill { display: inline-block; min-height: 44px; padding: 8px 20px; border-radius: 30px; border: 1px solid var(--pink); background: #ffffff10; color: var(--ivory); text-decoration: none; }
 .gold { border: 0; background: linear-gradient(110deg, var(--gold), #FFE9B8, var(--pink)); color: var(--night); font-weight: 600; box-shadow: 0 0 28px #F0CB7870; }
 main { max-width: 1040px; margin: auto; padding: 0 20px 180px; }
@@ -22,13 +22,13 @@ section { padding: 70px 0 10px; text-align: center; }
 .lead { font-size: 1.2rem; max-width: 640px; margin: 12px auto 24px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
 .reel { overflow: hidden; margin: 36px -20px; padding: 14px 0; border-block: 8px dashed var(--gold); transform: rotate(-2deg); }
-.reel div { display: flex; gap: 12px; width: max-content; animation: roll 35s linear infinite; }
-.reel img { height: 130px; border-radius: 8px; }
+.reel div { display: flex; width: max-content; animation: roll 30s linear infinite; will-change: transform; }
+.reel img { flex: none; margin-right: 12px; width: 170px; height: 110px; border-radius: 8px; background: #fff; }
 .grid, .stats { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 20px 0; }
 .stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 .card, .feature { background: linear-gradient(145deg, #ffffff18, #ffffff06); border: 1px solid #ffffff28; border-radius: 22px; padding: 20px; }
 .card em { font-size: 34px; font-style: normal; }
-.stats b { display: block; font: 600 46px Fraunces, serif; color: var(--gold); }
+.stats b { display: block; font: 600 46px Fraunces, 'El Messiri', serif; color: var(--gold); }
 .title { font-size: clamp(2rem, 7vw, 3.4rem); }
 .title small { display: block; font-size: 1rem; color: var(--pink); }
 .feature { margin: 30px 0; box-shadow: 0 20px 60px #0006; }
@@ -43,7 +43,7 @@ section { padding: 70px 0 10px; text-align: center; }
 .steps li { padding: 14px 18px; border-radius: 16px; border: 1px solid var(--gold); }
 .cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; text-align: start; }
 .cv aside { background: linear-gradient(170deg, var(--pink), var(--gold)); color: var(--night); border-radius: 22px; padding: 24px; text-align: center; overflow-wrap: anywhere; }
-.avatar { width: 96px; height: 96px; margin: auto; border-radius: 50%; background: var(--night); color: var(--gold); display: grid; place-items: center; font: 600 34px Fraunces, serif; }
+.avatar { width: 96px; height: 96px; margin: auto; border-radius: 50%; background: var(--night); color: var(--gold); display: grid; place-items: center; font: 600 34px Fraunces, 'El Messiri', serif; }
 .timeline { list-style: none; padding: 0; }
 .timeline li { border-inline-start: 3px solid var(--gold); padding: 6px 16px; margin-bottom: 8px; background: #ffffff0d; border-radius: 8px; }
 .timeline b, .timeline span { display: block; } .timeline span { color: var(--pink); font-size: 14px; }
@@ -59,11 +59,11 @@ input, textarea { width: 100%; padding: 12px; border-radius: 14px; border: 1px s
 @keyframes shine { to { background-position: 300% 0; } }
 @keyframes roll { to { transform: translateX(-50%); } }
 @keyframes twinkle { 50% { opacity: .15; scale: .5; } }
-@media (max-width: 700px) { .cv { grid-template-columns: 1fr; } nav .logo { width: 100%; } }
+@media (max-width: 700px) { .cv { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 @media print { nav, .buddy, .sky, .no-print, section:not(#cv) { display: none; } .rv { opacity: 1; translate: none; } body { background: #fff; color: #000; } }
 main { overflow-x: clip; }
-@media (max-width: 700px) { nav { gap: 2px; padding: 6px; font-size: 13px; } nav button { padding: 2px 7px; min-height: 36px; } nav .pill { min-height: 36px; padding: 2px 10px; } nav .logo { width: 100%; margin: 0; } html { scroll-padding-top: 130px; } main { padding-inline: 14px; } section { padding-top: 48px; } .feature, .card { padding: 14px; } .reel img { height: 90px; } .buddy { width: 58px; } .buddy > span { display: none; } }
+@media (max-width: 700px) { html { scroll-padding-top: 100px; } main { padding-inline: 14px; } section { padding-top: 48px; } .feature, .card { padding: 14px; } .buddy { width: 68px; } .buddy > .say { font-size: 11px; width: 96px; line-height: 1.5; } }
 .bio { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; text-align: start; align-items: start; }
 .story p { margin-top: 0; font-size: 1.1rem; }
 .bio aside { text-align: center; }
@@ -81,3 +81,58 @@ main { overflow-x: clip; }
 :root[data-theme='light'] .tag, :root[data-theme='light'] .chip { background: #F9C6D6; color: #12172B; }
 :root[data-theme='light'] .cv aside { background: linear-gradient(170deg, #F9C6D6, #F0CB78); color: #12172B; }
 :root[data-theme='light'] .buddy > span { background: #fff; color: #12172B; }
+
+/* الشريط العلوي: الاسم فوق، والأزرار في سطر واحد يتحرك بالسحب */
+.links { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; justify-content: safe center; }
+.links button { flex: none; }
+nav .logo { width: 100%; margin: 0; }
+.buddy > .say { transition: opacity .4s; }
+.buddy > .say.quiet { opacity: 0; }
+/* لقطات نبذة عني */
+.frame { background: #05070f; border-radius: 14px; padding: 22px 10px; position: relative; color: #F7F3EA; }
+.frame::before, .frame::after { content: ''; position: absolute; left: 10px; right: 10px; height: 10px; background: repeating-linear-gradient(90deg, #F0CB78 0 12px, transparent 12px 24px); }
+.frame::before { top: 6px; } .frame::after { bottom: 6px; }
+.frame > div { border-radius: 8px; padding: 18px; background: radial-gradient(circle at 50% 0, #6b5a9a, #1b2038 75%); }
+.frame small { color: #F0CB78; } .frame em { display: block; font-size: 42px; font-style: normal; animation: bounce 2.4s ease-in-out infinite; }
+/* المهارات: كلاكيت */
+.band { overflow: hidden; margin: 0 -14px 10px; padding: 8px 0; background: var(--gold); color: var(--night); font-weight: 600; transform: rotate(-1.5deg); white-space: nowrap; }
+.band div { display: flex; width: max-content; animation: roll 20s linear infinite; } .band span { padding-right: 12px; }
+.clap { filter: drop-shadow(0 16px 24px #0007); color: #F7F3EA; }
+.stick { height: 28px; border-radius: 6px; background: repeating-linear-gradient(120deg, #fff 0 22px, #111 22px 44px); transform-origin: left bottom; rotate: -14deg; }
+.clap.in .stick { animation: clap .7s .3s forwards; }
+.slate { background: #101322; border: 2px solid #F0CB78; border-radius: 0 0 18px 18px; padding: 18px; }
+.slate small { color: #F9C6D6; letter-spacing: 2px; }
+.slate ul { list-style: none; padding: 0; margin: 0; }
+.slate li { display: flex; gap: 10px; justify-content: center; padding: 8px; border-top: 1px dashed #ffffff30; opacity: 0; scale: .6; transition: opacity .4s, scale .4s; }
+.slate li span { color: #F0CB78; } .clap.in li { opacity: 1; scale: 1; }
+/* معرض الشهادات */
+.wall { position: fixed; inset: 0; z-index: 7; overflow: auto; background: #0B0E1CF5; color: #F7F3EA; padding: 16px; text-align: center; }
+.wall .close { position: sticky; top: 0; background: #2B2350; color: #fff; }
+@keyframes clap { 60% { rotate: 3deg; } 80% { rotate: -3deg; } to { rotate: 0deg; } }
+@keyframes bounce { 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .slate li { opacity: 1; scale: 1; } }
+.tools { position: absolute; top: 8px; inset-inline-end: 8px; display: flex; gap: 4px; }
+nav .tools .pill { min-height: 34px; padding: 2px 10px; font-size: 13px; }
+nav .logo { text-align: center; }
+@media (max-width: 700px) { nav .logo { text-align: start; padding-inline-start: 6px; } }
+.buddy > .say { position: absolute; bottom: 100%; inset-inline-end: 0; width: max-content; max-width: 150px; }
+/* مقاسات موحدة للجوال: عنوان القسم، عنوان البطاقة، النص */
+@media (max-width: 700px) {
+  body { font-size: 14px; line-height: 1.7; }
+  .shine { font-size: clamp(2.4rem, 12vw, 3.2rem); }
+  .title { font-size: 1.6rem; } .title small { font-size: .8rem; }
+  .wall h2, .feature h3 { font-size: 1.3rem; }
+  .card h3, .frame h3, .slate h3, .cv h3 { font-size: 1.1rem; }
+  .card h4, .timeline b { font-size: .95rem; }
+  .lead, .story p { font-size: .95rem; }
+  .kicker { font-size: .85rem; letter-spacing: 1px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stats b { font-size: 30px; }
+  .card em, .frame em { font-size: 30px; }
+  .grid { gap: 12px; margin: 14px 0; } .feature { margin: 18px 0; }
+  .hero { min-height: 0; } section { padding-top: 40px; }
+  .pill, .gold { padding: 6px 16px; font-size: .9rem; }
+  .me { width: 104px; height: 104px; } .avatar { width: 80px; height: 80px; }
+  .band { font-size: .85rem; } .links { font-size: .85rem; } nav .logo { font-size: 17px; }
+  input, textarea { font-size: 16px; }
+}
+@media (max-width: 700px) { nav .links .pill { min-height: 32px; padding: 2px 10px; font-size: inherit; } }

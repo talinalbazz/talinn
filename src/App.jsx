@@ -32,6 +32,16 @@ export default function App() {
     return () => { show.disconnect(); spy.disconnect() }
   }, [])
 
+  // الشريط العلوي يتحرك ليظهر القسم الحالي، وكلام TÉLI يظهر عند كل قسم
+  const [talk, setTalk] = useState(true)
+  useEffect(() => {
+    const box = document.querySelector('.links'), on = box?.querySelector('.on')
+    if (on) { const a = on.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: 'smooth' }) }
+    setTalk(true)
+    const id = setTimeout(() => setTalk(false), 3500)
+    return () => clearTimeout(id)
+  }, [here, intro, lang])
+
   const says = { top: x('أهلًا! انزل معي', 'Hi! Scroll with me'), about: x('هذي بطلة القصة', 'Meet the lead'), projects: x('أحلى جزء!', 'Best part!'), skills: x('أدواتها', 'Her toolkit'), cv: x('السجل كامل', 'The full credits'), contact: x('لا تروح بدون سلام', 'Say hello') }
   return (
     <>
@@ -40,15 +50,16 @@ export default function App() {
       <div inert={intro ? '' : undefined}>
         <nav>
           <button className="logo" onClick={() => go('top')}>Talin Albaz</button>
-          {ids.map(id => <button key={id} className={here === id ? 'on' : ''} onClick={() => go(id)}>{ui[lang][id]}</button>)}
+          <div className="links">{ids.map(id => <button key={id} className={here === id ? 'on' : ''} onClick={() => go(id)}>{ui[lang][id]}</button>)}
           <button className="pill" onClick={() => setIntro(true)}>{x('🎟️ التذكرة', '🎟️ Ticket')}</button>
-          <button className="pill" onClick={theme} aria-label={x('الوضع الفاتح أو الغامق', 'Light or dark mode')}>{light ? '🌙' : '☀️'}</button>
-          <button className="pill" onClick={toggle}>{i ? 'عربي' : 'EN'}</button>
+          </div>
+          <div className="tools"><button className="pill" onClick={theme} aria-label={x('الوضع الفاتح أو الغامق', 'Light or dark mode')}>{light ? '🌙' : '☀️'}</button>
+          <button className="pill" onClick={toggle}>{i ? 'عربي' : 'EN'}</button></div>
         </nav>
         <Sections x={x} i={i} t={ui[lang]} go={go} replay={() => setIntro(true)} />
       </div>
       <div className="buddy" inert={intro ? '' : undefined} onClick={() => { setPet(true); setTimeout(() => setPet(false), 1500) }}>
-        <span>{pet ? x('هههه!', 'Hehe!') : says[here]}</span>
+        <span className={talk || pet ? 'say' : 'say quiet'}>{pet ? x('هههه!', 'Hehe!') : says[here]}</span>
         <Teli t={ui[lang]} fixed={pet ? 'happy' : here === 'projects' ? 'curious' : 'calm'} />
       </div>
     </>
