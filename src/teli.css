@@ -1,7 +1,10 @@
 .f{display:none}.calm .f.calm,.curious .f.curious,.happy .f.happy{display:inline}
 .tail{transform-origin:122px 165px;animation:wag 2.6s ease-in-out infinite}.happy .tail{animation-duration:.6s}
-.body{animation:bob 3s ease-in-out infinite}.head{transform-origin:95px 130px;transition:transform .4s}.curious .head{transform:rotate(9deg)}
+.body{animation:bob 3s ease-in-out infinite}.head{transform-origin:95px 130px;transition:transform .4s}.curious .head{transform:rotate(2deg)}
 .ear{transition:transform .3s}.teli svg:hover .ear.l{transform:rotate(-7deg);transform-origin:70px 70px}.teli svg:hover .ear.r{transform:rotate(7deg);transform-origin:120px 70px}
 .blink{transform-origin:95px 92px;animation:blink 4s infinite}.star,.spark{animation:tw 1.6s ease-in-out infinite}.spark{animation-delay:.8s}
 @keyframes wag{50%{transform:rotate(-8deg)}}@keyframes bob{50%{transform:translateY(-3px)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes tw{50%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.f.sleep { display: none; } .sleep .f.sleep { display: inline; }
+.blink { translate: var(--ex, 0) var(--ey, 0); }
+.head { rotate: var(--hr, 0deg); }
+.blink { transition: translate .15s; }

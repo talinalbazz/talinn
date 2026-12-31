@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Intro from './Intro.jsx'
 import Teli from './Teli.jsx'
 import Sections from './Sections.jsx'
@@ -30,7 +30,7 @@ export default function App() {
     document.querySelectorAll('.rv').forEach(el => show.observe(el))
     document.querySelectorAll('section[id]').forEach(el => spy.observe(el))
     return () => { show.disconnect(); spy.disconnect() }
-  }, [])
+  }, [lang]) // عند تغيير اللغة تنشأ عناصر جديدة فنراقبها من جديد
 
   // الشريط العلوي يتحرك ليظهر القسم الحالي، وكلام TÉLI يظهر عند كل قسم
   const [talk, setTalk] = useState(true)
@@ -42,6 +42,33 @@ export default function App() {
     return () => clearTimeout(id)
   }, [here, intro, lang])
 
+  // TÉLI: يندهش عند كل قسم، عيونه تتبع الإصبع، وينام إذا ما تحرك شي
+  const [wow, setWow] = useState(false)
+  const [asleep, setAsleep] = useState(false)
+  useEffect(() => { setWow(true); const id = setTimeout(() => setWow(false), 1300); return () => clearTimeout(id) }, [here])
+  useEffect(() => {
+    let id
+    const wake = () => { setAsleep(false); clearTimeout(id); id = setTimeout(() => setAsleep(true), 25000) }
+    const look = e => {
+      wake()
+      const r = document.querySelector('.buddy')?.getBoundingClientRect()
+      if (!r) return
+      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1
+      const s = document.documentElement.style
+      s.setProperty('--ex', (x / d * 2.5).toFixed(1) + 'px'); s.setProperty('--ey', (y / d * 2).toFixed(1) + 'px')
+      s.setProperty('--hr', Math.max(-2, Math.min(2, x / 150)).toFixed(1) + 'deg')
+    }
+    const events = ['scroll', 'keydown', 'touchstart']
+    events.forEach(n => addEventListener(n, wake, { passive: true }))
+    addEventListener('pointermove', look, { passive: true }); addEventListener('pointerdown', look, { passive: true })
+    wake()
+    return () => { clearTimeout(id); events.forEach(n => removeEventListener(n, wake)); removeEventListener('pointermove', look); removeEventListener('pointerdown', look) }
+  }, [])
+
+  const petTimer = useRef()
+  const [taps, setTaps] = useState(0)
+  const cuddle = () => { setPet(true); setAsleep(false); setTaps(taps + 1); clearTimeout(petTimer.current); petTimer.current = setTimeout(() => setPet(false), 1500) }
+  const pets = [x('هههه دغدغة!', 'Hehe, that tickles!'), x('كمان مرة!', 'Again!'), x('أنا نجم العرض', 'I’m the star'), x('يا سلام!', 'Yay!')]
   const says = { top: x('أهلًا! انزل معي', 'Hi! Scroll with me'), about: x('هذي بطلة القصة', 'Meet the lead'), projects: x('أحلى جزء!', 'Best part!'), skills: x('أدواتها', 'Her toolkit'), cv: x('السجل كامل', 'The full credits'), contact: x('لا تروح بدون سلام', 'Say hello') }
   return (
     <>
@@ -58,9 +85,10 @@ export default function App() {
         </nav>
         <Sections x={x} i={i} t={ui[lang]} go={go} replay={() => setIntro(true)} />
       </div>
-      <div className="buddy" inert={intro ? '' : undefined} onClick={() => { setPet(true); setTimeout(() => setPet(false), 1500) }}>
-        <span className={talk || pet ? 'say' : 'say quiet'}>{pet ? x('هههه!', 'Hehe!') : says[here]}</span>
-        <Teli t={ui[lang]} fixed={pet ? 'happy' : here === 'projects' ? 'curious' : 'calm'} />
+      <div className={pet ? 'buddy hop' : 'buddy'} inert={intro ? '' : undefined} role="button" tabIndex="0" aria-label={x('دلّع تيلي', 'Pet TÉLI')} onKeyDown={e => e.key === 'Enter' && cuddle()} onClick={() => cuddle()}>
+        <span className={talk || pet || asleep ? 'say' : 'say quiet'}>{pet ? pets[taps % pets.length] : asleep ? x('ززز… حركني', 'Zzz… wake me') : says[here]}</span>
+        {pet && <div className="hearts" aria-hidden="true">{[0, 1, 2].map(n => <i key={n} style={{ left: 10 + n * 30 + '%', animationDelay: n * .12 + 's' }}>♥</i>)}</div>}
+        <Teli t={ui[lang]} fixed={pet ? 'happy' : asleep ? 'sleep' : wow ? 'curious' : 'calm'} outfit={asleep ? null : here} />
       </div>
     </>
   )

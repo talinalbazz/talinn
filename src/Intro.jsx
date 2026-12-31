@@ -11,8 +11,8 @@ const scenes = [
   { mood: 'curious', en: ['Next season · Nutq', 'A site for speaking with confidence. Coming soon.'], ar: ['الموسم القادم · نُطق', 'موقع للتحدث بثقة. قريبًا.'] }
 ]
 const words = {
-  en: { hook: 'The lights are going down…', sub: 'Your front row seat is ready for the premiere of Talin Albaz.', tear: 'Tear your ticket', skip: 'Skip', back: 'Back', next: 'Next', pause: 'Pause', play: 'Play', end: 'To be continued…', endSub: 'You choose what happens next.', watch: 'View projects', talk: 'Write to Talin', again: 'Watch again', ticket: 'Admit one · Season one' },
-  ar: { hook: 'الأنوار بتنطفي…', sub: 'مقعدك في الصف الأول جاهز للعرض الأول: قصة تالين الباز.', tear: 'اقطع تذكرتك', skip: 'تخطي', back: 'السابق', next: 'التالي', pause: 'إيقاف', play: 'تشغيل', end: 'يتبع…', endSub: 'أنت تختار المشهد الجاي.', watch: 'شاهد المشاريع', talk: 'راسل تالين', again: 'أعد العرض', ticket: 'تذكرة دخول · الموسم الأول' }
+  en: { hook: 'Every number has a story… want to see mine?', sub: 'Take your seat, the premiere of Talin Albaz starts now.', tear: 'Tear your ticket', direct: 'Go straight to the site →', skip: 'Skip', back: 'Back', next: 'Next', pause: 'Pause', play: 'Play', end: 'Before you come in…', warn: 'Warning…\nYou may leave this show wanting to hire me ✨', enter: 'Come on in', watch: 'View projects', talk: 'Write to Talin', again: 'Watch again', ticket: 'Admit one · Season one' },
+  ar: { hook: 'ورا كل رقم قصة… تبغى تشوف قصتي؟', sub: 'احجز مقعدك، العرض الأول لتالين الباز يبدأ الآن.', tear: 'اقطع تذكرتك وشاهد العرض', direct: 'ادخل الموقع مباشرة ←', skip: 'تخطي', back: 'السابق', next: 'التالي', pause: 'إيقاف', play: 'تشغيل', end: 'قبل ما تدخل…', warn: 'تحذير…\nممكن تطلع من العرض وأنت تبغى توظفني ✨', enter: 'تفضل، ادخل', watch: 'شاهد المشاريع', talk: 'راسل تالين', again: 'أعد العرض', ticket: 'تذكرة دخول · الموسم الأول' }
 }
 const SECONDS = 6
 
@@ -22,6 +22,13 @@ export default function Intro({ lang, t, onLang, onClose, light, onTheme }) {
   const [playing, setPlaying] = useState(!still)
   const w = words[lang]
   const scene = scenes[step]
+  const [torn, setTorn] = useState(false) // التذكرة انقطعت
+  const tear = () => {
+    if (torn) return
+    if (still) return setStep(0)
+    setTorn(true)
+    setTimeout(() => setCount(3), 700)
+  }
   const [count, setCount] = useState(0) // العد التنازلي قبل الفيلم
   useEffect(() => {
     if (!count) return
@@ -36,13 +43,18 @@ export default function Intro({ lang, t, onLang, onClose, light, onTheme }) {
 
   if (count) return <div className="stage center"><div className="count" key={count}>{count}</div></div>
   if (step === -1) return (
-    <div className="stage center">
-      <div className="beam" /><button className="pill corner second" onClick={onTheme} aria-label="theme">{light ? '🌙' : '☀️'}</button><button className="pill corner" onClick={onLang}>{lang === 'en' ? 'عربي' : 'EN'}</button>
+    <div className="stage center door">
+      <div className="beam" />
+      <div className="wallposters" aria-hidden="true">{['data-1', 'app-2', 'data-2', 'app-3', 'data-3', 'app-4'].map((n, k) => <img key={n} src={`/img/${n}.jpg`} alt="" style={{ animationDelay: k * .5 + 's' }} />)}</div>
+      <button className="pill corner second" onClick={onTheme} aria-label="theme">{light ? '🌙' : '☀️'}</button>
+      <button className="pill corner" onClick={onLang}>{lang === 'en' ? 'عربي' : 'EN'}</button>
       <div className="marquee">★ TALIN ALBAZ ★</div>
-      <div className="mini"><Teli t={t} fixed="curious" /></div>
+      <div className="mini"><Teli t={t} fixed={torn ? 'happy' : 'curious'} /></div>
       <h1>{w.hook}</h1><p>{w.sub}</p>
-      <button className="ticket" onClick={() => (still ? setStep(0) : setCount(3))}><small>{w.ticket}</small><b>{w.tear}</b></button>
-      <button className="link" onClick={onClose}>{w.skip}</button>
+      <button className={torn ? 'stub torn' : 'stub'} onClick={tear} aria-label={w.tear}>
+        {[0, 1].map(k => <span key={k} aria-hidden="true"><small>{w.ticket}</small><b>{w.tear}</b></span>)}
+      </button>
+      <button className="pill direct" onClick={onClose}>{w.direct}</button>
     </div>
   )
   return (
@@ -59,10 +71,11 @@ export default function Intro({ lang, t, onLang, onClose, light, onTheme }) {
         </div>
       ) : (
         <div className="screen">
-          <h1>{w.end}</h1><p>{w.endSub}</p>
+          <small className="before">{w.end}</small><h1 className="warnline">{w.warn}</h1>
           <div className="mini"><Teli t={t} fixed="happy" /></div>
           <div className="row">
-            <button className="gold" onClick={() => onClose('projects')}>{w.watch}</button>
+            <button className="gold" onClick={() => onClose()}>{w.enter}</button>
+            <button className="pill" onClick={() => onClose('projects')}>{w.watch}</button>
             <button className="pill" onClick={() => onClose('contact')}>{w.talk}</button>
             <button className="pill" onClick={() => setStep(0)}>{w.again}</button>
           </div>
